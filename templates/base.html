@@ -1,0 +1,90 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}MODANA{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="wordmark-block" href="{% url 'home' %}" style="text-decoration: none;">
+            <span class="wordmark">MODANA</span>
+            <span class="wordmark-est">Est. 2026 &middot; Stewardship at scale</span>
+        </a>
+        <nav class="pills" aria-label="Primary actions">
+            <a class="pill {% if request.resolver_match.url_name == 'contact' %}is-active{% endif %}" href="{% url 'contact' %}">Send a message</a>
+            <a class="pill {% if request.resolver_match.url_name == 'about' %}is-active{% endif %}" href="{% url 'about' %}">About Us</a>
+        </nav>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar" aria-label="Section navigation">
+            <div class="sidenav-eyebrow">Sections</div>
+            <nav class="sidenav">
+                <a class="sidenav-link {% if request.resolver_match.url_name == 'tab1' %}is-active{% endif %}" href="{% url 'tab1' %}">Tab 1</a>
+                <a class="sidenav-link {% if request.resolver_match.url_name == 'tab2' %}is-active{% endif %}" href="{% url 'tab2' %}">Tab 2</a>
+                <a class="sidenav-link {% if request.resolver_match.url_name == 'tab3' %}is-active{% endif %}" href="{% url 'tab3' %}">Tab 3</a>
+
+                <div class="sidenav-group">
+                    <a class="sidenav-link sidenav-link--has-sub {% if request.resolver_match.url_name == 'tools' %}is-active{% endif %}" href="{% url 'tools' %}">Tools</a>
+                    <ul class="sidenav-submenu">
+                        <li><a href="{% url 'tools' %}#tool-1">Tool One</a></li>
+                        <li><a href="{% url 'tools' %}#tool-2">Tool Two</a></li>
+                        <li><a href="{% url 'tools' %}#tool-3">Tool Three</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <footer class="sitefoot">
+        <div class="foot-grid">
+            <div class="foot-brand">
+                <span class="wordmark">MODANA</span>
+                <p>A placeholder tagline describing the firm's stewardship, scale, and discipline. Replace with real positioning when ready.</p>
+            </div>
+            <div class="foot-col">
+                <h4>Sections</h4>
+                <ul>
+                    <li><a href="{% url 'tab1' %}">Tab 1</a></li>
+                    <li><a href="{% url 'tab2' %}">Tab 2</a></li>
+                    <li><a href="{% url 'tab3' %}">Tab 3</a></li>
+                    <li><a href="{% url 'tools' %}">Tools</a></li>
+                </ul>
+            </div>
+            <div class="foot-col">
+                <h4>Insights</h4>
+                <ul>
+                    <li><a href="#">Recent</a></li>
+                    <li><a href="#">Featured</a></li>
+                    <li><a href="#">Archive</a></li>
+                </ul>
+            </div>
+            <div class="foot-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="{% url 'contact' %}">Send a message</a></li>
+                    <li><a href="{% url 'about' %}">About us</a></li>
+                    <li><a href="mailto:placeholder@x.com">placeholder@x.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="foot-legal">
+            <span>&copy; {% now "Y" %} Modana. All rights reserved.</span>
+            <span>
+                <a href="#">Privacy</a> &middot;
+                <a href="#">Terms</a> &middot;
+                <a href="#">Disclosures</a>
+            </span>
+        </div>
+    </footer>
+</body>
+</html>

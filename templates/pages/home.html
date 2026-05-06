@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}MODANA — Stewardship at scale{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="eyebrow">Global Stewardship</div>
+            <h1 class="hero-headline">Steadiness, at scale.</h1>
+            <p class="hero-sub">A placeholder line of conviction-driven guidance — replace this with the firm's real positioning. The structure is built to support it.</p>
+            <a class="cta-pill" href="{% url 'about' %}">Discover Modana &nbsp;&rarr;</a>
+        </div>
+    </section>
+
+    <section class="stats-strip">
+        <div class="stats-grid">
+            <div class="stat">
+                <div class="stat-num">$0.0T</div>
+                <div class="stat-label">Assets under stewardship</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">120+</div>
+                <div class="stat-label">Markets served</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">8,000+</div>
+                <div class="stat-label">Institutional clients</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">Est. 2026</div>
+                <div class="stat-label">Founded</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured">
+        <div class="section-head">
+            <div class="eyebrow">Our Practices</div>
+            <h2>Where we focus.</h2>
+            <hr class="rule-gold">
+        </div>
+
+        <div class="featured-grid">
+            <article class="featured-card">
+                <div class="card-num">01</div>
+                <h3>Tab 1</h3>
+                <p>Short placeholder description of this practice or capability area. Replace with the real overview.</p>
+                <a class="featured-link" href="{% url 'tab1' %}">Learn more &rarr;</a>
+            </article>
+
+            <article class="featured-card">
+                <div class="card-num">02</div>
+                <h3>Tab 2</h3>
+                <p>Short placeholder description of this practice or capability area. Replace with the real overview.</p>
+                <a class="featured-link" href="{% url 'tab2' %}">Learn more &rarr;</a>
+            </article>
+
+            <article class="featured-card">
+                <div class="card-num">03</div>
+                <h3>Tab 3</h3>
+                <p>Short placeholder description of this practice or capability area. Replace with the real overview.</p>
+                <a class="featured-link" href="{% url 'tab3' %}">Learn more &rarr;</a>
+            </article>
+        </div>
+    </section>
+{% endblock %}
